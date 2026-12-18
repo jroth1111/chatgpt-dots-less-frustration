@@ -42,11 +42,21 @@ Create both pages where the Dot can open and edit them, for example in a Space i
 
 Copy the page's URL. This is `<LEDGER_URL>`.
 
-## 3. Install the Custom Instructions
+## 3. Paste the Custom Instructions into ChatGPT
 
-1. Open the Dot's settings and find **Custom instructions**.
-2. Paste the whole of [dot-instructions.md](dot-instructions.md). It is about 20,500 characters.
-3. Replace `<LEDGER_URL>` and `<INDEX_URL>` with your two URLs.
+This is the step that changes how the Dot behaves. Cloning this repo, or invoking the skill, changes nothing in ChatGPT until this text is pasted into the Dot's own Custom Instructions. These are separate from your account-wide ChatGPT custom instructions.
+
+1. Copy the instructions with your two URLs filled in. Run this from the repo folder, replacing the two example URLs with yours:
+
+   ```sh
+   sed -e 's#<LEDGER_URL>#https://chatgpt.com/your-ledger-page#' \
+       -e 's#<INDEX_URL>#https://chatgpt.com/your-index-page#' \
+       references/dot-instructions.md | pbcopy      # macOS; on Linux use: xclip -selection clipboard
+   ```
+
+   Or open [dot-instructions.md](dot-instructions.md), copy all of it, and replace `<LEDGER_URL>` and `<INDEX_URL>` by hand after pasting.
+2. Open the Dot's Custom Instructions. On chatgpt.com go straight to **https://chatgpt.com/settings/personalization?instructions=dot**, or open **Settings → Personalization** and choose the Dot's **Custom instructions**. You need to be signed in to the account that owns the Dot.
+3. Clear the box and paste. Check that no `<LEDGER_URL>` or `<INDEX_URL>` is left.
 4. Optional: to use other models, edit the sentence beginning "Every worker is a GPT-6.3 Astra cloud subagent".
 5. Save. Reload the page and check the saved text ends with "Mark an Activity completed only when its whole scope is accepted." If it was cut short, ChatGPT's limit has changed: tell your agent, and don't run the Dot on partial rules.
 
