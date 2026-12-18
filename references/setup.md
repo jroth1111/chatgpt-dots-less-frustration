@@ -30,9 +30,11 @@ It launches nothing.
 
 ## 3. Check what it built
 
-Open the Dot's Custom Instructions at **https://chatgpt.com/settings/personalization?instructions=dot** (Settings → Personalization). They should match `references/dot-instructions.md` word for word, apart from the two links. The saved text should end with "Mark an Activity completed only when its whole scope is accepted."
+The Dot has already compared its saved instructions with the file, character by character, and reported the lengths. Check that yourself too, because it is the one thing everything else rests on.
 
-Your coding agent's step 0 does this comparison for you. If anything differs or was cut short, paste the file yourself as in H2 below.
+Open the Dot's Custom Instructions at **https://chatgpt.com/settings/personalization?instructions=dot** (Settings → Personalization). They should match `references/dot-instructions.md` exactly, apart from the two links, and end with "Mark an Activity completed only when its whole scope is accepted."
+
+Your coding agent's step 0 does the comparison for you: it reads the saved text, replaces the two links in the file and requires the two to be identical, character for character. If they differ or were cut short, paste the file yourself as in H2 below.
 
 ## 4. Give your approvals (you)
 
