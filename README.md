@@ -10,13 +10,11 @@ A skill for coding agents (Claude Code, Codex and others that read `SKILL.md` sk
 
 ## What you get
 
-| Piece | Where it lives | Reference copy |
-|---|---|---|
-| How the Dot plans, assigns, verifies and recovers | the Dot's Custom Instructions | [references/dot-instructions.md](references/dot-instructions.md) |
-| One queue of every project, and who holds each worker slot | a ChatGPT page, the **Cloud Dispatch Ledger** | [references/work-ledger.md](references/work-ledger.md) |
-| What restarts the Dot when nothing else does | two scheduled tasks, the **Queue wake** (every 10 minutes) and the **Queue sweep** (hourly) | [references/wakes.md](references/wakes.md) |
-| How your coding agent sets up, briefs, checks and reports | this skill | [SKILL.md](SKILL.md) |
-| Drill cases for auditing all of the above | | [references/control-flow-checks.md](references/control-flow-checks.md) |
+- **How the Dot plans, assigns, verifies and recovers.** It lives in the Dot's Custom Instructions. Reference copy: [references/dot-instructions.md](references/dot-instructions.md).
+- **One queue of every project, and who holds each worker slot.** It lives in a ChatGPT page, the **Cloud Dispatch Ledger**. Reference copy: [references/work-ledger.md](references/work-ledger.md).
+- **What restarts the Dot when nothing else does.** Two scheduled tasks: the **Queue wake** (every 10 minutes) and the **Queue sweep** (hourly). Reference copy: [references/wakes.md](references/wakes.md).
+- **How your coding agent sets up, briefs, checks and reports.** This skill: [SKILL.md](SKILL.md).
+- **Drill cases for auditing all of the above.** [references/control-flow-checks.md](references/control-flow-checks.md).
 
 The Dot never reads this repo. Its behaviour only changes once the rules are installed in ChatGPT. That's why the skill checks the installation before doing anything else.
 
