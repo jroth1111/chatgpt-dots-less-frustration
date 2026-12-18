@@ -22,7 +22,8 @@ The Dot never reads this repo. Its behaviour only changes once the rules are ins
 
 - A ChatGPT plan with **Dots, pages, scheduled tasks and cloud subagents**.
 - A coding agent that loads `SKILL.md` skills.
-- For the agent to work in ChatGPT for you, a **browser-automation tool that can drive your signed-in ChatGPT session**. Without one, you do the ChatGPT steps by hand (about 20 minutes, once) and the agent can only advise.
+- For your coding agent to reach the Dot, a **browser-automation tool that can drive your signed-in ChatGPT session**. The agent uses it only to send the setup message and briefs, and to read the Dot's pages, settings and wakes for its checks. Without one, you send those yourself (setup by hand takes about 20 minutes, once) and the agent can only advise.
+- The Dot itself needs no browser. It dispatches with its own tools: pages, scheduled tasks, Activities, the Library and cloud subagents.
 - Optional: `gh` for read-only GitHub checks, and Node 21 or later to run the tests.
 
 ## 1. Install the skill
