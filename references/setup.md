@@ -1,6 +1,6 @@
 # Setting up your ChatGPT Dot
 
-A Dot can build most of its own setup. It can create pages, create and edit scheduled tasks, and edit its own Custom Instructions when you ask it explicitly. Only two things need you: creating the Dot, and giving the approvals in your own words. Setup takes one message and a few minutes.
+A Dot can build most of its own setup. It can create pages, create and edit scheduled tasks, and edit its own Custom Instructions when you ask it explicitly. Only two things need you: creating the Dot, and giving the approvals in your own words. Setup takes one message and a few minutes. If the Dot can't do part of it, your coding agent tells you which part and gives you the hand steps for that part only.
 
 ChatGPT's menus change, so labels may differ slightly. An agent with browser automation can send these messages for you, once you agree. It must never write an approval for you.
 
@@ -20,21 +20,33 @@ In the Dot's conversation, attach these three files from this repo:
 
 Then send the message in [bootstrap.md](bootstrap.md) as written. The Dot will:
 
-- create the index page and the ledger page;
-- install its own Custom Instructions with both page links filled in;
-- create the two scheduled wakes, without authority to launch work;
+- find or create the index page and the ledger page;
+- install its own Custom Instructions with both page links filled in, and check the saved text character by character;
+- find or create the two scheduled wakes, without authority to launch work, and check their saved prompts the same way;
 - list the task IDs on the index page;
-- report back.
+- report back in a table: what it created, what it reused and what it couldn't do.
 
-It launches nothing.
+It launches nothing. The message is safe to send again: the Dot reuses whatever already exists and never makes a second copy.
 
 ## 3. Check what it built
 
-The Dot has already compared its saved instructions with the file, character by character, and reported the lengths. Check that yourself too, because it is the one thing everything else rests on.
+Don't rely on the Dot's report alone. Your coding agent's step 0 checks every item again itself:
 
-Open the Dot's Custom Instructions at **https://chatgpt.com/settings/personalization?instructions=dot** (Settings → Personalization). They should match `references/dot-instructions.md` exactly, apart from the two links, and end with "Mark an Activity completed only when its whole scope is accepted."
+- the saved Custom Instructions match `references/dot-instructions.md` character for character, once the two links are filled in;
+- both pages open and hold the right blocks;
+- there is exactly one Queue wake and one Queue sweep, each active, cloud only, on its schedule and with the expected prompt.
 
-Your coding agent's step 0 does the comparison for you: it reads the saved text, replaces the two links in the file and requires the two to be identical, character for character. If they differ or were cut short, paste the file yourself as in H2 below.
+For anything that still fails, the agent tells you what it saw and asks you to do that item by hand, with your page URLs and task names filled in:
+
+| Failed item | Hand step |
+|---|---|
+| Index or ledger page | H1 |
+| Custom Instructions | H2 |
+| Either wake | H4 |
+
+Then it checks those items again. It doesn't resend the setup message or try another route without asking you.
+
+To look yourself, open the Dot's Custom Instructions at **https://chatgpt.com/settings/personalization?instructions=dot** (Settings → Personalization). They should match `references/dot-instructions.md` exactly, apart from the two links, and end with "Mark an Activity completed only when its whole scope is accepted."
 
 ## 4. Give your approvals (you)
 

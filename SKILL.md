@@ -38,9 +38,15 @@ The full check is read only:
 2. Its Custom Instructions, at https://chatgpt.com/settings/personalization?instructions=dot, match [dot-instructions.md](references/dot-instructions.md) exactly, character by character. Read the saved text from the settings box, take the file, replace the two placeholders with the user's ledger and index URLs, and compare the two as strings. Report both lengths and the first position where they differ. A length difference or a different last character means the text was cut short or changed. Treat anything other than an exact match as not installed. If they're empty or different, the Dot isn't following these rules: say so plainly. The setup message installs them; pasting by hand is the fallback. Small wording differences can be the user's own edits: ask before overwriting them.
 3. The ledger page the instructions link to opens and has the gate, the "Claiming a slot" rules and the Queue from [work-ledger.md](references/work-ledger.md).
 4. The Activity and Scheduled Task Index page the instructions link to opens.
-5. The Dot's Scheduled list has the Queue wake and the Queue sweep from [wakes.md](references/wakes.md), active, with the ledger link filled in, and with both `<DATE>`s in their "Authority" paragraph filled in or that paragraph deliberately removed.
+5. The Dot's Scheduled list has exactly one Queue wake and one Queue sweep, each active, cloud only and on its schedule. Each prompt matches [wakes.md](references/wakes.md) character by character once the ledger link is filled in, apart from the "Authority" paragraph, which is either removed or has both `<DATE>`s filled in.
 
-If anything is missing or out of date, stop and tell the user exactly which items, then walk them through [setup.md](references/setup.md) for those items only, in its order. Offer to do the browser steps for them. Install or change nothing without their go-ahead for that step, and never record an approval, such as the wakes' "Authority" paragraph or the Queue's standing approval, that the user hasn't given in their own words. Once everything checks out, carry on with step 1.
+If anything is missing or out of date, tell the user exactly which items, then set them up in this order:
+
+1. **The Dot builds them.** Once the user agrees (asking you to set up counts), send the setup message in [bootstrap.md](references/bootstrap.md) to the Dot's conversation with its three files attached. It is safe for a partly built setup, because the Dot reuses whatever exists. If the Custom Instructions differ only slightly from the file, they may be the user's own edits: ask before sending, because the message replaces them. Wait for the Dot's report table.
+2. **You check every item yourself.** Run the full check above again, whatever the Dot reported. Its report is a claim, not evidence.
+3. **The user does whatever still fails.** Name each failing item and what you saw. Give the matching hand step from [setup.md](references/setup.md), with their URLs and task names filled in: H1 for a page, H2 for the Custom Instructions, H4 for a wake. Offer to do the browser part for them. Don't resend the setup message or try another route without asking. When they say it's done, check those items again.
+
+Never record an approval, such as the wakes' "Authority" paragraph or the Queue's standing approval, that the user hasn't given in their own words. Once the build checks out, ask for the approvals in setup.md step 4, then carry on with step 1.
 
 ## 1. Decide what was asked
 
@@ -48,7 +54,7 @@ A supplied plan is a request to execute it. Accept pasted text, an attachment, a
 
 | Request | What it allows |
 |---|---|
-| set up, install, check setup | Do step 0 in full, then [setup.md](references/setup.md) for whatever is missing, step by step with the user's go-ahead. Then run its "Check it works" with a small real plan the user supplies. |
+| set up, install, check setup | Do step 0 in full, including its setup of whatever is missing: the Dot builds, you check, the user does what still fails. Then run "Check it works" in [setup.md](references/setup.md) with a small real plan the user supplies. |
 | status, audit, capacity, list | Read existing records and relevant remotes. Don't message the Dot, start jobs or change anything. Say when the live roster isn't visible. |
 | ask, investigate with the Dot | Send one scoped question. Ask for observations and exact errors, not changes or jobs. |
 | create a plan, plan only, dry run | Propose assignments and acceptance checks. Dispatch nothing. |

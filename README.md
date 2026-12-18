@@ -68,7 +68,7 @@ The agent asks for your Dot's conversation URL and checks for five things:
 4. the index page;
 5. both scheduled wakes.
 
-It tells you what's missing and walks you through [references/setup.md](references/setup.md). It asks before each change in ChatGPT. It never records a permission you haven't given in your own words.
+If anything is missing, it asks before sending your Dot the setup message, lets the Dot build what's missing, then checks every item again itself. For anything the Dot couldn't do, it gives you the exact hand steps from [references/setup.md](references/setup.md), with your links filled in, and checks again once you've done them. It never records a permission you haven't given in your own words.
 
 Prefer to do it by hand? Follow [references/setup.md](references/setup.md) directly.
 
