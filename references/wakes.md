@@ -13,7 +13,7 @@ Each also covers for the other. Any pass does an overdue sweep, and either wake 
 
 Only the text below. Don't put a project's mandate, revisions, limits or holds in a wake, or copy the Dot's policy or the claim rules into it. Copies drift: once a prompt still sent workers to a batch that had been accepted the day before. A project's mandate and limits go in its Activity, word for word.
 
-An automated approval check judges each launch against the mandate in hand. The "Authority" paragraph records that the user lets any wake fill slots for any queued project, each under its own mandate. Keep it only if the user chose wakes that launch work ([setup.md](setup.md) step 5); without it, wakes keep the Queue current and the Dot launches when the user tells it to. Install it only after the user has given that permission and the standing approval, with the dates they gave them. Ask first; never fill it in for them.
+An automated approval check judges each launch against the mandate in hand. The "Authority" paragraph records that the user lets any wake fill slots for any queued project, each under its own mandate. Keep it only if the user chose wakes that launch work ([setup.md](setup.md) step 4); without it, wakes keep the Queue current and the Dot launches when the user tells it to. Install it only after the user has given that permission and the standing approval, with the dates they gave them. Ask first; never fill it in for them.
 
 Queue wake:
 

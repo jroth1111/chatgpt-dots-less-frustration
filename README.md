@@ -46,13 +46,13 @@ The skill never runs on its own. It starts only when you invoke it: `/chatgpt-do
 
 ## 2. Set up your Dot
 
-Installing the skill changes nothing in ChatGPT on its own. Your Dot only follows these rules once you have:
+Installing the skill changes nothing in ChatGPT on its own. Your Dot follows these rules only once three things exist in ChatGPT:
 
-- pasted [references/dot-instructions.md](references/dot-instructions.md) into **the Dot's Custom Instructions**, at [chatgpt.com/settings/personalization?instructions=dot](https://chatgpt.com/settings/personalization?instructions=dot) (Settings → Personalization);
-- created two ChatGPT pages;
-- created two scheduled tasks.
+- **the Dot's Custom Instructions**, set to [references/dot-instructions.md](references/dot-instructions.md). You can view them at [chatgpt.com/settings/personalization?instructions=dot](https://chatgpt.com/settings/personalization?instructions=dot) (Settings → Personalization);
+- two pages, the ledger and an index;
+- two scheduled tasks.
 
-Your agent can do this through your signed-in browser, asking before each change, or you can do it by hand.
+The Dot builds all of these itself. You create the Dot and attach three files from this repo. Then you send it the [setup message](references/bootstrap.md). Last, you give it your approvals in your own words. Your agent can do the sending through your signed-in browser, asking first, or you can do it yourself. Manual steps are in [setup.md](references/setup.md) if you'd rather not let the Dot do it.
 
 Start your agent and run:
 

@@ -1,18 +1,77 @@
 # Setting up your ChatGPT Dot
 
-You do this once, in about 20 minutes. Do the steps in order: later steps need the URLs and approvals from earlier ones.
+A Dot can build most of its own setup. It can create pages, create and edit scheduled tasks, and edit its own Custom Instructions when you ask it explicitly. Only two things need you: creating the Dot, and giving the approvals in your own words. Setup takes one message and a few minutes.
 
-ChatGPT's menus change, so a label here may differ slightly from what you see. An agent with browser automation can do each step for you, once you agree to it. It must not fill in an approval for you (steps 4 and 5).
+ChatGPT's menus change, so labels may differ slightly. An agent with browser automation can send these messages for you, once you agree. It must never write an approval for you.
 
-Keep a note of three URLs as you go: the Dot's conversation, the ledger page and the index page. Your agent will ask for the Dot's URL on later runs. The other two are written into the Dot's instructions.
+## 1. Create the Dot (you)
 
-## 1. Create the Dot
+1. In ChatGPT, open **Dots** and create one. Any name works.
+2. Make sure it has a Space it can create and edit pages in.
+3. Copy the Dot's conversation URL. Your coding agent will ask for it.
 
-In ChatGPT, open **Dots** and create one. Any name works. Open its conversation and copy that URL.
+## 2. Send the setup message
 
-Check that it can launch cloud subagents and edit pages. Ask it: "Which tools can you use? Can you launch cloud subagents, create and edit pages, and create scheduled tasks?"
+In the Dot's conversation, attach these three files from this repo:
 
-## 2. Create the two pages
+- `references/dot-instructions.md`
+- `references/work-ledger.md`
+- `references/wakes.md`
+
+Then send the message in [bootstrap.md](bootstrap.md) as written. The Dot will:
+
+- create the index page and the ledger page;
+- install its own Custom Instructions with both page links filled in;
+- create the two scheduled wakes, without authority to launch work;
+- list the task IDs on the index page;
+- report back.
+
+It launches nothing.
+
+## 3. Check what it built
+
+Open the Dot's Custom Instructions at **https://chatgpt.com/settings/personalization?instructions=dot** (Settings → Personalization). They should match `references/dot-instructions.md` word for word, apart from the two links. The saved text should end with "Mark an Activity completed only when its whole scope is accepted."
+
+Your coding agent's step 0 does this comparison for you. If anything differs or was cut short, paste the file yourself as in H2 below.
+
+## 4. Give your approvals (you)
+
+These are yours alone. Send them in your own words.
+
+1. **Standing approval:** what the Dot may do without asking. For example:
+
+   > Standing approval: you may edit, save privately, run tests and push to private review branches. Ask before merging, deploying, spending money, contacting anyone, touching credentials or deleting anything that can't be recovered. Write this word for word, with today's date, on the Queue's "Standing approval" line and read it back.
+
+2. **Wake authority (optional):** whether the wakes may launch queued work without you. To allow it:
+
+   > I authorise every wake to fill free cloud slots from the Queue, for any project in it, each within its own mandate, limits and holds. Add the "Authority" paragraph from wakes.md to both wakes, with today's date for this authority and the date of my standing approval, and read both prompts back.
+
+   Without it, the Dot keeps the Queue up to date and launches only when you tell it to.
+
+## 5. Check it works
+
+In your coding agent, run `/chatgpt-dots-less-frustration` with a small real plan, such as one change and its test. Then expect:
+
+| Within | You should see |
+|---|---|
+| a few minutes | a Queue row for the project, listing its steps |
+| a few minutes | a claim in the gate, then a worker's name on it |
+| 10 minutes | the "Last wake" line updated by the Queue wake |
+| the worker's run | its output saved where the brief said |
+| after that | a verdict from a different worker |
+| when a worker ends | the next launch, with nobody prompting |
+
+If nothing is claimed after 10 minutes, check that "Last wake" changed. If it didn't, the wake isn't running or can't open the ledger. Also look at the Queue's "Waiting on the user" line. [wakes.md](wakes.md) has the fuller checklist ("Confirm it works").
+
+## Keeping it in sync
+
+These files are reference copies. Each rule has one live home: the Dot's Custom Instructions, the ledger, a wake prompt or a project's Activity. When you change a rule, change it in ChatGPT and in your copy together. The skill's step 0 compares the live text with these files whenever it does a full check.
+
+## Doing it by hand
+
+Use these steps instead of step 2, or for any part the Dot couldn't do. They take about 20 minutes. Keep a note of the ledger page and index page URLs as you go.
+
+### H1. Create the two pages
 
 Create both pages where the Dot can open and edit them, for example in a Space it has access to. Then ask the Dot to open each one and read back its first line. That proves it can reach them.
 
@@ -42,7 +101,7 @@ Create both pages where the Dot can open and edit them, for example in a Space i
 
 Copy the page's URL. This is `<LEDGER_URL>`.
 
-## 3. Paste the Custom Instructions into ChatGPT
+### H2. Paste the Custom Instructions into ChatGPT
 
 This is the step that changes how the Dot behaves. Cloning this repo, or invoking the skill, changes nothing in ChatGPT until this text is pasted into the Dot's own Custom Instructions. These are separate from your account-wide ChatGPT custom instructions.
 
@@ -60,7 +119,7 @@ This is the step that changes how the Dot behaves. Cloning this repo, or invokin
 4. Optional: to use other models, edit the sentence beginning "Every worker is a GPT-6.3 Astra cloud subagent".
 5. Save. Reload the page and check the saved text ends with "Mark an Activity completed only when its whole scope is accepted." If it was cut short, ChatGPT's limit has changed: tell your agent, and don't run the Dot on partial rules.
 
-## 4. Record your standing approval
+### H3. Record your standing approval
 
 Tell the Dot, in your own words, what it may do without asking. For example:
 
@@ -68,9 +127,9 @@ Tell the Dot, in your own words, what it may do without asking. For example:
 
 Ask it to write your words, with today's date, on the Queue's "Standing approval" line, and to read the line back. Skip this step if you want the Dot to ask every time.
 
-## 5. Create the two scheduled wakes
+### H4. Create the two scheduled wakes
 
-These must come after step 4. The wake prompts refer to your standing approval and its date.
+These must come after H3. The wake prompts refer to your standing approval and its date.
 
 In the Dot's conversation, create two scheduled tasks. Set each to run in the cloud only (not on a connected computer), with no end date, in your time zone:
 
@@ -83,26 +142,7 @@ In each prompt:
 
 - Replace `<LEDGER_URL>`.
 - Decide about the **"Authority"** paragraph:
-  - **Keep it** if you want wakes to launch queued work without asking. Put in today's date as the date you authorised wakes to fill slots, and the date from step 4 as the date of the standing approval. If you skipped step 4, delete the paragraph's second sentence, the one about the standing approval.
+  - **Keep it** if you want wakes to launch queued work without asking. Put in today's date as the date you authorised wakes to fill slots, and the date from H3 as the date of the standing approval. If you skipped H3, delete the paragraph's second sentence, the one about the standing approval.
   - **Delete the whole paragraph** if you want the Dot to queue work but wait for you before launching it.
 
 Ask the Dot to add both task IDs to the index page.
-
-## 6. Check it works
-
-In your coding agent, run `/chatgpt-dots-less-frustration` with a small real plan, such as one change and its test. Then expect:
-
-| Within | You should see |
-|---|---|
-| a few minutes | a Queue row for the project, listing its steps |
-| a few minutes | a claim in the gate, then a worker's name on it |
-| 10 minutes | the "Last wake" line updated by the Queue wake |
-| the worker's run | its output saved where the brief said |
-| after that | a verdict from a different worker |
-| when a worker ends | the next launch, with nobody prompting |
-
-If nothing is claimed after 10 minutes, check that "Last wake" changed. If it didn't, the wake isn't running or can't open the ledger. Also look at the Queue's "Waiting on the user" line. [wakes.md](wakes.md) has the fuller checklist ("Confirm it works").
-
-## Keeping it in sync
-
-These files are reference copies. Each rule has one live home: the Dot's Custom Instructions, the ledger, a wake prompt or a project's Activity. When you change a rule, change it in ChatGPT and in your copy together. The skill's step 0 compares the live text with these files whenever it does a full check.

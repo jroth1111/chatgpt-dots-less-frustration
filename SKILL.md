@@ -35,7 +35,7 @@ The Dot follows only what is installed in ChatGPT. Do the full check below the f
 The full check is read only:
 
 1. The user has a Dot and you can open its conversation. If you don't have its URL, ask the user for it.
-2. Its Custom Instructions, at https://chatgpt.com/settings/personalization?instructions=dot, match [dot-instructions.md](references/dot-instructions.md), with every `<PLACEHOLDER>` filled in. If they're empty or different, the Dot isn't following these rules: say so plainly, because the user has to paste them in there (setup.md step 3). Small wording differences can be the user's own edits: ask before overwriting them.
+2. Its Custom Instructions, at https://chatgpt.com/settings/personalization?instructions=dot, match [dot-instructions.md](references/dot-instructions.md), with every `<PLACEHOLDER>` filled in. If they're empty or different, the Dot isn't following these rules: say so plainly. The setup message installs them; pasting by hand is the fallback. Small wording differences can be the user's own edits: ask before overwriting them.
 3. The ledger page the instructions link to opens and has the gate, the "Claiming a slot" rules and the Queue from [work-ledger.md](references/work-ledger.md).
 4. The Activity and Scheduled Task Index page the instructions link to opens.
 5. The Dot's Scheduled list has the Queue wake and the Queue sweep from [wakes.md](references/wakes.md), active, with the ledger link filled in, and with both `<DATE>`s in their "Authority" paragraph filled in or that paragraph deliberately removed.
