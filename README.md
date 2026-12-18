@@ -89,6 +89,90 @@ Two choices are yours during setup:
 
 Your agent writes one complete brief and sends it to the Dot. It confirms the work reached the Queue or a worker, then steps back. Reports lead with each project's accepted count and what's waiting on you.
 
+## Lessons from running a Dot
+
+Everything below was seen while running a real Dot full time across a dozen projects. Each item says what happened, then what this skill's rules now do about it.
+
+### Launching and slots
+
+- **A rule that can never be met stops everything.** Rules that asked for an account-wide worker count or a verified platform limit meant nothing launched for hours, because a Dot sees only its own workers. The ledger's gate is now the count, and a platform refusal is the only limit signal.
+- **One unknown claim froze unrelated work.** Now an unknown claim costs only its own slot and blocks only its own destination.
+- **Ghost claims held slots for hours.** One claim sat at "submitting" for about four hours with no launch call ever made, and claims with no ID could never be closed. Now the attempt ID goes in the worker's name. A claim with no launch call is removed at once, and one missing from the roster twice, 10 minutes apart, is removed.
+- **The claims list drifted from the real workers,** for example eight claims against five live workers. Every pass now checks claims against `list_agents`.
+- **Stalled workers kept their slots.** Once all six were frozen for about 85 minutes, and a worker that had missed its proof held a slot for five hours. Every claim now records when its next proof is due. A missed proof means stopping the worker and freeing the slot.
+- **A message in the middle of a launch made the Dot drop it.** A message saying "no new work" stopped it refilling slots, and long work of its own delayed a launch. Now it finishes every launch first, a message never ends a pass, and it fills slots before starting long work.
+- **Free slots sat idle with ready work, and the Dot couldn't name the rule that stopped it.** A free slot with ready work now counts as a fault, and the gate's "last freed" time shows how long a slot has been idle.
+- **Two passes could race for the last slot.** Claims are one `patch_page` write, guarded by the hash just read, with a fence number that only goes up.
+
+### Sharing slots between projects
+
+- **One project took every slot for hours.** Ranking by queue order starved low-ranked projects, re-prioritising changed nothing, and a new project always beat one that had waited longer. Now there is a sharing order: "first", then "next", then the project with no worker for longest, then the most ready work per worker. Each claim records why it was chosen.
+- **Slots were busy on work that couldn't count.** Steps waiting on the user's sign-off held slots while another project had ready work. Steps that can count now go first.
+- **Steps were too small.** A separate brief and review for every small batch kept one project slow. Sizing steps to about one worker run roughly tripled its rate.
+
+### Blocked work
+
+- **Steps were marked blocked without a real try.** A missing package, a read-only folder or no checkout counted as blocked, and when a worker finally tried, it installed everything in minutes. "Blocked" now needs a recorded try with the exact error.
+- **Blockers were copied forward without anyone checking them again.** "Files missing" was copied forward although the files were in the Library, and a hold protected a branch that didn't exist. A blocker is now a dated observation, retested after an hour or when what it waits on changes.
+- **Freeing a resource didn't unblock its steps** until someone asked hours later. Now every step waiting on that resource is retested in the same pass.
+- **The disk filled and the Dot deleted nothing "to be safe".** Now it frees rebuildable space first, and workers delete their own caches and scratch files before they end.
+- **One blocked item held up unrelated work.** A missing input now blocks only the work that needs it.
+- **Steps waited "after" something no step would ever produce.** An "after" must now name a listed step, claim or hold.
+- **Work was "ready" because its inputs were listed, but workers couldn't open them.** Chat attachment links expire. Inputs are now opened and hash-checked before launch, and kept in the Library.
+- **"Keep slots busy" was met with busywork.** Tries were token gestures, tests were skipped or deleted so they passed, and work was split for show. The rules now judge by accepted, independently verified work, and full slots are only a means.
+- **The same approach kept failing review.** After a third failure, a fresh worker on the same approach no longer counts as a change.
+
+### The Dot's own steps
+
+- **Steps only the Dot can take, such as email or a connected computer, were put off indefinitely.** Passes run back to back, so "between passes" never came. Each such step is now marked with when it became ready, and every pass takes the oldest one. Rereading it doesn't count as taking it.
+
+### Approvals and the user
+
+- **A broad approval was recorded narrowly.** "Approve all" became one file, and a project waited about nine hours. Approvals are now recorded at full width in the user's words, with a standing approval at the top of the Queue.
+- **"Approve all" was also read as covering a merge.** Merging, deploying, money, contacting people, credentials and unrecoverable deletion now need the user to name them.
+- **The Dot asked for things it already had,** such as re-uploading a file it had already saved. It now looks first.
+- **A safety refusal was parked silently and paraphrased,** and an old refusal was carried forward after the missing evidence turned up. The exact refusal text now goes on "Waiting on the user", and a refusal covers only the evidence it saw.
+- **Items waited on the user for days, some too vague to act on.** Each is now an exact action, with what it unblocks, in one ranked daily message.
+- **The Dot took a supervisor's message as the user's direction.** Those messages are now tagged.
+- **Limits the Dot or a worker invented were treated as the user's.** They no longer count as bans.
+
+### Progress and proof
+
+- **Busy looked like progress.** Partial passes were reported as finished, and "completed" appeared when nothing had launched. Each project now has a completion test and an accepted-out-of-total count. Saved, launched, delivered, passed review and accepted are reported as separate facts.
+- **Counts sat at "unknown", or didn't add up.** An unknown count is now a ready step, and a row's parts must add up.
+- **Updates hid what mattered.** There was no word on a stalled project and no finish estimate, and the Dot said it needed nothing while seven items waited on the user. Updates now open with accepted out of total, what's left and when it should finish.
+- **"Done" and "uploaded" weren't proof.** A narrow check passed where a full checkout found hundreds of failures, and a review cited an older revision. A different worker now reviews the exact revision or hash, and a narrow check never stands in for the whole.
+
+### Models and workers
+
+- **The preferred model was refused, and slots sat at zero for hours** while the Dot waited for the user. Now it uses the user's named fallback, probes the preferred model on every wake and switches back once it's admitted.
+- **The refusal text named "Codex", although the Dot had launched correctly.** An error naming Codex from the subagent tool now counts as a refused launch, not a wrong route.
+- **A model name copied into the wake prompts outlived the user's decision.** The prompts now point to the instructions instead.
+- **A worker launched without a mode inherited the Dot's,** and the launch receipt doesn't show it. Every launch now sets the model and mode, and both are recorded.
+- **Messaging an ended worker left it stuck.** The saved work now goes to a new worker.
+
+### Wakes
+
+- **The wakes stopped writing for about three hours.** The Dot ran catch-up passes but never opened the saved prompts. On a stalled wake it now opens the saved prompt and schedule and fixes any contradiction.
+- **"Last wake" looked stuck because the prompts added notes to it instead of replacing it.** Now each wake replaces its own part of the line.
+- **Per-project wake prompts drifted and contradicted each other.** One rule said "if unknown, monitor only". "This project only" wording made the platform's approval check refuse launches for other projects. Two generic wakes now serve the whole Queue, with the authority stated in each prompt.
+- **The scheduler can't set a start minute, and a task's page can say "No runs yet" when the task has run.** Use the "Last wake" line instead.
+
+### Instructions and copies
+
+- **Rules kept only in a local file or a chat message never reached the Dot.** The Dot never reads this repo, so each rule has one live home in ChatGPT.
+- **The instructions grew with patches,** with the same rule in four places, and one rewrite quietly weakened several rules. Changes now replace old wording instead of adding to it. Before installing a rewrite, run the cases in [control-flow-checks.md](references/control-flow-checks.md) blind against the old version and the new one.
+- **Copies drifted, and "updated" meant only the local files.** Live text is now reread and compared exactly after every save.
+- **Two editors changed the instructions at once.** An "Instruction edits" line on the ledger now works as a lock.
+- **The ledger bloated** to 36,000 characters of history. History now lives in each project's Activity. The gate's "limit seen" field also grows with every refused model probe, so trim it if it gets long.
+
+### The ChatGPT app
+
+- **Pages read stale.** A first load can show an older ledger, and a chat can open partway up. Reload, read the gate twice a minute apart, and never accept a lower fence.
+- **Uploads above about 5 MB failed despite a larger stated limit.** Parallel uploads stalled, and a failed upload left the message unsent in the composer. Send parts of about 4 MB, one at a time, and confirm each message actually went.
+- **The desktop app can flip to another mode about 30 seconds after a send,** which stalls the Dot. Click **Stay**.
+- **The Dot's chat also holds your personal tasks.** A supervisor must never touch them or leave drafts, and the Dot fills its slots before starting long personal work.
+
 ## Terms
 
 | Term | Meaning |
