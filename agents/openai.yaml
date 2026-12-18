@@ -1,0 +1,7 @@
+interface:
+  display_name: "ChatGPT Dots, Less Frustration"
+  short_description: "Delegate outcomes, independent review and recovery to a ChatGPT Dot"
+  default_prompt: "Use $chatgpt-dots-less-frustration to deliver my plan through my ChatGPT Dot. Check its setup first. Have it manage dependencies, assign cloud workers, independently verify exact results and refill on completion. Check that its scheduled wakes are running, and report delivery evidence or a blocker with what was tried."
+
+policy:
+  allow_implicit_invocation: false
