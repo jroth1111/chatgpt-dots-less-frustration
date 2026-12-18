@@ -1,5 +1,7 @@
 # ChatGPT Dots, less frustration
 
+![ChatGPT Dots, less frustration: a Dot in a Hawaiian shirt walks out of a messy office with a cocktail and a suitcase, saying "I'll finish it when I'm back."](assets/banner.png)
+
 A skill for coding agents (Claude Code, Codex and others that read `SKILL.md` skills). It lets your agent hand a plan to your **ChatGPT Dot** and lets the Dot finish it unattended, without slots sitting idle, work stalling unnoticed, or results being called done before anyone checked them.
 
 **ChatGPT Dots** are persistent, proactive personal AI assistants that you can leave running 24/7 while you do other things. A Dot has its own Custom Instructions and can launch cloud subagents (workers), edit ChatGPT pages and run scheduled tasks. Left running on big projects, a Dot tends to drift: it leaves worker slots empty while work is ready, loses track of what it launched, calls a step blocked that nobody tried, and reports a partial pass as the job done. This repo installs rules that stop that.
