@@ -21,7 +21,7 @@ Queue wake:
 >
 > Authority: on <DATE> the user authorised every wake to fill free cloud slots from that Queue, for any project in it, each within its own mandate, limits and holds. On <DATE> the user gave the standing approval recorded at the top of that Queue, for every project in it; don’t ask for what it covers. A project’s mandate, limits and holds are on its Queue row and in its Activity: read them before you launch, test or do any of its work. One project’s limits don’t apply to another.
 >
-> Use only cloud subagents, never Codex, with the model and mode your Dot Custom Instructions give. If the ledger or its rules can’t be read, launch nothing and report that once. Message the user only as those instructions say.
+> Launch only cloud subagents, with collaboration.spawn_agent, never Codex, with the model and mode your Dot Custom Instructions give. If the ledger or its rules can’t be read, launch nothing and report that once. Message the user only as those instructions say.
 >
 > At the end, replace the Queue wake’s part of that same first “Last wake:” line, keeping the sweep’s part, with the scheduled time and outcome, including which Dot step you took and what happened or why you took none, then read it back. Keep separate run history if useful; a log append alone does not count.
 
@@ -31,7 +31,7 @@ Queue sweep:
 >
 > Authority: on <DATE> the user authorised every wake to fill free cloud slots from that Queue, for any project in it, each within its own mandate, limits and holds. On <DATE> the user gave the standing approval recorded at the top of that Queue, for every project in it; don’t ask for what it covers. A project’s mandate, limits and holds are on its Queue row and in its Activity: read them before you launch, test or do any of its work. One project’s limits don’t apply to another.
 >
-> Use only cloud subagents, never Codex, with the model and mode your Dot Custom Instructions give. If the ledger or its rules can’t be read, launch nothing and report that once. Message the user only as those instructions say.
+> Launch only cloud subagents, with collaboration.spawn_agent, never Codex, with the model and mode your Dot Custom Instructions give. If the ledger or its rules can’t be read, launch nothing and report that once. Message the user only as those instructions say.
 >
 > Finish by writing the time on the “Last sweep” line, and adding what you changed to the sweep’s part of the “Last wake” line.
 
